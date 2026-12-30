@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100c">
+<title>Beauty Space · Колорист · Одеса — ціни на фарбування</title>
+<meta name="description" content="Прайс і калькулятор вартості фарбування. Колорист Beauty Space, Одеса, вул. Каманіна 16а.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#14100c;--bg2:#1a140d;--gold:#e9cf9f;--gold-l:#f2dcab;--gold-d:#d8ab6e;
+  --text:#f6efe4;--muted:#b7aa97;--line:rgba(233,207,159,.22);--card:rgba(255,236,204,.045);
+  --grad:linear-gradient(135deg,#f2dcab,#d8ab6e);--shadow:0 14px 36px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);line-height:1.5;min-height:100vh;
+  background:
+    radial-gradient(520px 420px at 85% -5%,rgba(216,171,110,.20),transparent 70%),
+    radial-gradient(460px 460px at 0% 38%,rgba(150,100,50,.14),transparent 70%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 40%);
+  background-color:var(--bg);overflow-x:hidden}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+
+header{text-align:center;padding:44px 0 10px}
+h1{font-size:42px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.sub{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:12px;margin-top:8px}
+.intro{color:var(--muted);font-size:14px;margin:18px auto 0;max-width:340px}
+
+section{padding-top:44px;scroll-margin-top:0}
+.head{margin-bottom:18px}
+h2{font-size:27px;color:var(--gold-l);line-height:1.2}
+.head p{color:var(--muted);font-size:13px;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:48px;padding:11px 16px;border-radius:12px;
+  font-weight:600;font-size:14px;border:1px solid var(--line);cursor:pointer;background:transparent;color:var(--gold-l);transition:transform .15s,filter .15s,background .15s}
+.btn:hover{background:rgba(233,207,159,.09)}
+.btn.gold{background:var(--grad);color:#1a120a;border-color:transparent;box-shadow:0 8px 22px rgba(216,171,110,.22)}
+.btn.gold:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+
+/* прайс */
+.acc{margin-bottom:10px;overflow:hidden}
+.acc-btn{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:17px 18px;text-align:left}
+.acc-btn h3{font-size:18px;font-weight:600}
+.count{font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:0 9px}
+.plus{margin-left:auto;font-size:22px;color:var(--gold);transition:transform .2s;line-height:1}
+.acc-btn[aria-expanded=true] .plus{transform:rotate(45deg)}
+.acc-body{border-top:1px solid var(--line);padding:0 18px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(233,207,159,.1)}
+.row:last-child{border-bottom:0}
+.row .name{font-size:14px;font-weight:500}
+.row .dur{font-size:12px;color:var(--muted)}
+.row .price{white-space:nowrap;font-weight:600;color:var(--gold-l);font-size:14px}
+
+/* пакети */
+.packs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 16px;scroll-padding:0 18px;scrollbar-width:thin;scrollbar-color:rgba(233,207,159,.35) transparent}
+.pack{flex:0 0 78%;scroll-snap-align:start;display:flex;flex-direction:column;padding:18px;
+  background:linear-gradient(160deg,rgba(242,220,171,.11),rgba(255,236,204,.03) 60%)}
+.pack h3{font-size:19px;line-height:1.25;font-weight:600}
+.pack .comp{color:var(--muted);font-size:13px;margin:8px 0 16px}
+.prices{margin-top:auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.new{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;color:var(--gold-l)}
+.old{color:var(--muted);text-decoration:line-through;font-size:14px}
+.save{font-size:11px;font-weight:600;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:1px 8px;margin-left:auto}
+.nav{display:flex;justify-content:flex-end;gap:8px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold-l);font-size:20px;cursor:pointer}
+
+/* калькулятор */
+.calc{padding:20px 18px}
+label.lbl,.lbl{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px;font-weight:600}
+.calc>.lbl:first-child{margin-top:0}
+.select{position:relative}
+.select::after{content:"";position:absolute;right:16px;top:19px;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#211a12;padding:0 40px 0 14px;font-size:15px;cursor:pointer;text-overflow:ellipsis}
+.len{display:flex;align-items:center;gap:14px}
+.len input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:transparent;height:34px;cursor:pointer}
+/* трек — пасмо від темного кореня до блонду */
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#3b2416,#8a5a32 35%,#d8ab6e 70%,#f8ebc9)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#3b2416,#8a5a32 35%,#d8ab6e 70%,#f8ebc9)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff6e2;border:5px solid var(--gold-d);margin-top:-9px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff6e2;border:5px solid var(--gold-d)}
+.num{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 10px;height:46px;background:#211a12}
+.num input{width:38px;background:none;border:0;text-align:right;font-size:16px;font-weight:700;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none}
+.num span{color:var(--muted);font-size:13px}
+.dens{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dens button{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 4px;cursor:pointer;line-height:1.3;min-height:56px}
+.dens b{display:block;font-size:13px;font-weight:600}
+.dens small{font-size:11px;color:var(--muted)}
+.dens button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#1a120a}
+.dens button[aria-pressed=true] small{color:#4a3820}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.extra{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-size:14px}
+.extra input{width:20px;height:20px;accent-color:var(--gold-d);flex:none}
+.extra b{margin-left:auto;white-space:nowrap;color:var(--gold-l);font-weight:600}
+.extra[hidden]{display:none}
+.result{margin-top:22px;text-align:center;border-top:1px solid var(--line);padding-top:20px}
+.total{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:700;line-height:1.1;color:var(--gold-l);font-variant-numeric:lining-nums}
+.summary{font-size:14px;margin-top:6px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.actions .gold{grid-column:1/-1}
+.copied{font-size:12px;color:var(--gold);min-height:18px;margin-top:8px}
+
+/* запис */
+.book{padding:22px 18px;text-align:center}
+.book .btn{margin-top:10px}
+.addr{margin-top:18px;font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding-top:28px}
+
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:444px;display:grid;grid-template-columns:1.3fr 1fr;gap:8px;
+  padding:8px;border-radius:18px;background:rgba(26,20,13,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow);z-index:5}
+.bar .btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Beauty Space</h1>
+  <div class="sub">Колорист · Одеса</div>
+  <p class="intro">Фарбування, складні техніки, догляд. Оберіть послугу в прайсі або прорахуйте вартість під вашу довжину.</p>
+</header>
+
+<main>
+<section id="price" aria-labelledby="price-title">
+  <div class="head"><h2 id="price-title">Прайс</h2><p>Натисніть на категорію, щоб побачити ціни та тривалість</p></div>
+  <div id="accordion"></div>
+</section>
+
+<section id="packs-section" aria-labelledby="packs-title">
+  <div class="head"><h2 id="packs-title">Пакети</h2><p>Вигідніше разом · гортайте вбік</p></div>
+  <div class="packs" id="packs"></div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Попередній пакет">‹</button>
+    <button type="button" id="next" aria-label="Наступний пакет">›</button>
+  </div>
+</section>
+
+<section id="calc" aria-labelledby="calc-title">
+  <div class="head"><h2 id="calc-title">Прорахунок вартості</h2><p>Під вашу довжину волосся</p></div>
+  <div class="card calc">
+    <label class="lbl" for="service">Послуга</label>
+    <div class="select"><select id="service"></select></div>
+
+    <label class="lbl" for="range">Довжина волосся</label>
+    <div class="len">
+      <input type="range" id="range" aria-label="Довжина волосся, см">
+      <div class="num"><input type="number" id="length" inputmode="numeric" aria-label="Довжина в сантиметрах"><span>см</span></div>
+    </div>
+
+    <span class="lbl">Густота</span>
+    <div class="dens" id="density" role="group" aria-label="Густота волосся">
+      <button type="button" data-d="не густе" aria-pressed="false"><b>Не густе</b><small>до 7 см</small></button>
+      <button type="button" data-d="густе" aria-pressed="true"><b>Густе</b><small>без доплати</small></button>
+      <button type="button" data-d="дуже густе" aria-pressed="false"><b>Дуже густе</b><small id="dense-fee"></small></button>
+    </div>
+    <p class="hint">Густота = обхват хвоста: до 7 см / 7–9 см / понад 10 см</p>
+
+    <span class="lbl">Додати</span>
+    <label class="extra"><input type="checkbox" id="x-cut"><span>+ Стрижка кінчиків</span><b>550 ₴</b></label>
+    <label class="extra" id="care-row"><input type="checkbox" id="x-care"><span>+ Реконструкція</span><b>від 1700 ₴</b></label>
+
+    <div class="result">
+      <div aria-live="polite">
+        <div class="total" id="total"></div>
+        <div class="summary" id="summary"></div>
+      </div>
+      <p class="note">Точну ціну майстер назве після консультації.</p>
+      <div class="actions">
+        <a class="btn gold" id="tg" target="_blank" rel="noopener">Записатись у Telegram</a>
+        <a class="btn" id="ig" href="https://instagram.com/anastasiia_hair.od" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://t.me/ReceptionBeauty_bot?start=book" target="_blank" rel="noopener">Бот-запис</a>
+      </div>
+      <p class="copied" id="copied" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="book" aria-labelledby="book-title">
+  <div class="card book">
+    <h2 id="book-title">Запис</h2>
+    <p class="note">Напишіть майстру або запишіться через бота</p>
+    <a class="btn gold" href="https://t.me/aNast710" target="_blank" rel="noopener">Telegram · @aNast710</a>
+    <a class="btn" href="https://t.me/ReceptionBeauty_bot?start=book" target="_blank" rel="noopener">Бот-запис</a>
+    <a class="btn" href="https://instagram.com/anastasiia_hair.od" target="_blank" rel="noopener">Instagram · @anastasiia_hair.od</a>
+    <p class="addr">м. Одеса, вул. Каманіна 16а</p>
+  </div>
+</section>
+</main>
+
+<footer>Beauty Space · Колорист · Одеса</footer>
+</div>
+
+<nav class="bar" aria-label="Швидкі дії">
+  <a class="btn gold" href="#calc">Прорахувати вартість</a>
+  <a class="btn" href="#book">Запис</a>
+</nav>
+
+<script>
+/* ===== Пакети, доплата за дуже густе волосся, межі довжини ===== */
+const CONFIG = {
+  packs: [ // [назва, склад, було від, стало від]
+    ["AirTouch + догляд","AirTouch + Реконструкція",6200,5700],
+    ["Тотал блонд + реконструкція","Тотал блонд (довге коріння) + Реконструкція",5700,5200],
+    ["Оновлення кольору + стрижка кінчиків","Тон в тон + стрижка кінчиків",3050,2800],
+    ["Коріння + тонування","Фарбування коріння + тонування",4000,3600]
+  ],
+  denseFee: 200,           // доплата «дуже густе», ₴
+  minLen: 15, maxLen: 70,  // межі довжини, см
+  startLen: 40
+};
+
+/* ===== Ціни: змінюйте тут. [назва, мін, макс, тривалість] ===== */
+const CATEGORIES = [
+  ["Фарбування", [
+    ["Тонування — фарбування (тон в тон)",2500,3500,"2–3 години"],
+    ["Фарбування коріння",1500,1700,"2–3 години"],
+    ["Вихід в натуральний",3000,3500,"3–4 години"],
+    ["Тотал блонд (довге коріння)",4000,5000,"4–6 годин"],
+    ["Тотал блонд (1 см коріння і тонування)",3500,4500,"3–4 години"],
+    ["Вихід з чорного",6000,8000,"8 годин"]
+  ]],
+  ["Складні техніки", [
+    ["AirTouch",4500,6000,"8 годин"],
+    ["Рельєф",4000,5000,"5–6 годин"],
+    ["Шатуш",4000,5000,"5–6 годин"],
+    ["Контурінг",3000,3500,"4–5 годин"]
+  ]],
+  ["Догляд", [
+    ["Реконструкція",1700,2500,"2 години"]
+  ]],
+  ["Стрижка", [
+    ["Стрижка кінчиків (без миття волосся)",550],
+    ["Стрижка кінчиків (з миттям волосся)",750],
+    ["Стрижка чубчика",350]
+  ]]
+];
+const CUT_FEE = 550, CARE_FEE = 1700;   // стрижка без миття; реконструкція «від»
+const TG = "https://t.me/aNast710?text=";
+
+const $ = id => document.getElementById(id);
+const tgLink = text => TG + encodeURIComponent(text);
+
+/* прайс */
+CATEGORIES.forEach(([title, items], i) => {
+  const box = document.createElement("div");
+  box.className = "card acc";
+  box.innerHTML =
+    `<button type="button" class="acc-btn" aria-expanded="false" aria-controls="cat${i}">
+       <h3>${title}</h3><span class="count">${items.length}</span><span class="plus" aria-hidden="true">+</span></button>
+     <div class="acc-body" id="cat${i}" hidden>${items.map(([n,min,max,dur]) =>
+       `<div class="row"><div><div class="name">${n}</div>${dur ? `<div class="dur">${dur}</div>` : ""}</div>
+        <div class="price">${max ? min + "–" + max : min} ₴</div></div>`).join("")}</div>`;
+  const btn = box.querySelector("button");
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open);
+    box.querySelector(".acc-body").hidden = !open;
+  });
+  $("accordion").appendChild(box);
+});
+
+/* пакети */
+$("packs").innerHTML = CONFIG.packs.map(([n,comp,was,now]) =>
+  `<article class="card pack"><h3>${n}</h3><p class="comp">${comp}</p>
+     <div class="prices"><span class="new">від ${now} ₴</span><span class="old">від ${was} ₴</span><span class="save">−${was-now} ₴</span></div>
+     <a class="btn gold" target="_blank" rel="noopener" href="${tgLink(`Вітаю! Хочу записатись на пакет «${n}» (${comp}), від ${now} ₴. Які є найближчі вікна?`)}">Записатись у Telegram</a></article>`).join("");
+const step = dir => $("packs").scrollBy({left: dir * ($("packs").firstElementChild.offsetWidth + 12), behavior: "smooth"});
+$("prev").addEventListener("click", () => step(-1));
+$("next").addEventListener("click", () => step(1));
+
+/* калькулятор: тільки послуги з діапазоном */
+const SERVICES = [];
+CATEGORIES.forEach(([title, items]) => {
+  const ranged = items.filter(s => s[2]);
+  if (!ranged.length) return;
+  const group = document.createElement("optgroup");
+  group.label = title;
+  ranged.forEach(s => {
+    group.appendChild(new Option(s[0], SERVICES.length));
+    SERVICES.push(s);
+  });
+  $("service").appendChild(group);
+});
+$("service").value = SERVICES.findIndex(s => s[0] === "AirTouch");
+
+["range","length"].forEach(id => { $(id).min = CONFIG.minLen; $(id).max = CONFIG.maxLen; });
+$("dense-fee").textContent = `+${CONFIG.denseFee} ₴`;
+
+let length = CONFIG.startLen, density = "густе", message = "";
+
+function update(){
+  const [name, min, max] = SERVICES[$("service").value];
+  const isCare = name === "Реконструкція";
+  if (isCare) $("x-care").checked = false;      // не додаємо ту саму реконструкцію двічі
+  $("care-row").hidden = isCare;
+
+  const t = Math.min(1, Math.max(0, (length - CONFIG.minLen) / (CONFIG.maxLen - CONFIG.minLen)));
+  let total = Math.round((min + (max - min) * t) / 50) * 50;
+  if (density === "дуже густе") total += CONFIG.denseFee;
+  const extras = [];
+  if ($("x-cut").checked){ total += CUT_FEE; extras.push("стрижка кінчиків"); }
+  if ($("x-care").checked){ total += CARE_FEE; extras.push("реконструкція"); }
+  const from = $("x-care").checked;                 // реконструкція має ціну «від»
+  const plus = extras.map(e => " + " + e).join("");
+
+  $("total").textContent = `${from ? "від" : "≈"} ${total} ₴`;
+  $("summary").textContent = `${name}${plus} · ${length} см · ${density} — ${from ? "від " : ""}${total} ₴`;
+  message = `Вітаю! Хочу записатись: ${name}${plus}, довжина ${length} см, ${density} — ${from ? "від" : "приблизно"} ${total} ₴. Які є найближчі вікна?`;
+  $("tg").href = tgLink(message);
+  $("copied").textContent = "";
+}
+
+const clampLen = v => Math.min(CONFIG.maxLen, Math.max(CONFIG.minLen, Math.round(v)));
+$("range").addEventListener("input", e => { length = +e.target.value; $("length").value = length; update(); });
+$("length").addEventListener("input", e => {
+  const v = parseFloat(e.target.value);
+  if (v >= CONFIG.minLen){ length = clampLen(v); $("range").value = length; update(); }  // чекаємо, поки допишуть число
+});
+$("length").addEventListener("change", e => {
+  const v = parseFloat(e.target.value);
+  if (!isNaN(v)) length = clampLen(v);
+  e.target.value = $("range").value = length;
+  update();
+});
+$("density").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  density = b.dataset.d;
+  $("density").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  update();
+});
+["service","x-cut","x-care"].forEach(id => $(id).addEventListener("change", update));
+
+/* Instagram не приймає готовий текст у посиланні, тому копіюємо його */
+$("ig").addEventListener("click", () => {
+  if (!navigator.clipboard) return;
+  navigator.clipboard.writeText(message).then(() => {
+    $("copied").textContent = "Текст запису скопійовано — вставте його в повідомлення.";
+  }).catch(() => {});
+});
+
+/* браузер може відновити значення полів після перезавантаження */
+$("length").value = $("range").value = length;
+$("x-cut").checked = $("x-care").checked = false;
+update();
+</script>
+</body>
+</html>
